@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "desktop: appropriate initial visibility",
+    "desktop: keyboard collapse and accessible state",
+    "desktop: collapsed preference survives reload",
+    "desktop: reopened navigation works",
+    "desktop: expanded preference survives reload",
+    "desktop: no horizontal overflow when collapsed",
+    "mobile: appropriate initial visibility",
+    "mobile: keyboard collapse and accessible state",
+    "mobile: collapsed preference survives reload",
+    "mobile: reopened navigation works",
+    "mobile: expanded preference survives reload",
+    "mobile: no horizontal overflow when collapsed"
+  ],
+  "passed": 12,
+  "browser_errors": [],
+  "model_or_effect_posts": 0,
+  "model_calls": 0
+}

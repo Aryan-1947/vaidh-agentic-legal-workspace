@@ -1,20 +1,28 @@
 {
-  "note": "Static UI assets are independently tracked. Saved replay banner distinguishes actual saved evidence from new live inference. Core/data hashes remain separately frozen.",
+  "note": "Static UI assets after left-aligned accessible hamburger sidebar toggle. Engine/data identities unchanged; browser checks make no model calls.",
   "profiles": [
     {
       "candidate": "candidate-google-grounded-v33",
       "assets": {
-        "app.js": "5642150c70d3e857a29154adc2f31aa4d5edbbaccef88630090ccaa0caf42fc6",
-        "index.html": "2bbd84b41f5466d53bc811822fca3a079fb76edc8c6c52a322055980b9eee4f6",
-        "style.css": "a052e96ac6ff55a211bf3f67efda38b276f111d2e5fda5befa7069516353c06c"
+        "app.js": "fdd94317849dcc48e2051708c9dffb0cce6ac5684ac728435196437cf7e0a505",
+        "index.html": "ff8d6ffd00ac7f4e2169b64291c1d373f586fa10205be0d91ef46cf2956d65ba",
+        "style.css": "781083aa6cb9d4099ba5d9b6451c4c8975b49bff4b267554b205c2c6124f5aa7"
       }
     },
     {
       "candidate": "candidate-groq-layout-v35",
       "assets": {
-        "app.js": "5642150c70d3e857a29154adc2f31aa4d5edbbaccef88630090ccaa0caf42fc6",
-        "index.html": "2bbd84b41f5466d53bc811822fca3a079fb76edc8c6c52a322055980b9eee4f6",
-        "style.css": "a052e96ac6ff55a211bf3f67efda38b276f111d2e5fda5befa7069516353c06c"
+        "app.js": "fdd94317849dcc48e2051708c9dffb0cce6ac5684ac728435196437cf7e0a505",
+        "index.html": "ff8d6ffd00ac7f4e2169b64291c1d373f586fa10205be0d91ef46cf2956d65ba",
+        "style.css": "781083aa6cb9d4099ba5d9b6451c4c8975b49bff4b267554b205c2c6124f5aa7"
+      }
+    },
+    {
+      "candidate": "candidate-groq-person-v37",
+      "assets": {
+        "app.js": "fdd94317849dcc48e2051708c9dffb0cce6ac5684ac728435196437cf7e0a505",
+        "index.html": "ff8d6ffd00ac7f4e2169b64291c1d373f586fa10205be0d91ef46cf2956d65ba",
+        "style.css": "781083aa6cb9d4099ba5d9b6451c4c8975b49bff4b267554b205c2c6124f5aa7"
       }
     }
   ]

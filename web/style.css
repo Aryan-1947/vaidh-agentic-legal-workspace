@@ -2,3 +2,12 @@
 .answer-details{white-space:normal;margin-top:14px;border:2px solid var(--ink);padding:10px;background:var(--bg)}.answer-details summary{cursor:pointer;font-weight:900}.detail-row{border-top:1px solid var(--ink);padding:10px 0}.detail-row p{margin:6px 0;font-size:13px;line-height:1.55}.detail-row .source-meta{white-space:normal}.message.ai .detail-row{overflow-wrap:anywhere}@media(max-width:720px){#view>.grid.cols2{grid-template-columns:1fr!important}}
 
 .fact-list{margin:8px 0}.fact-list>div{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:12px;padding:7px 0;border-bottom:1px solid #ccc9bc}.fact-list dt{font-weight:800;text-transform:capitalize}.fact-list dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.answer-details h4{margin:8px 0}.answer-details ul{padding-left:20px}.answer-details li{margin:6px 0}.answer-details blockquote{margin:10px 0;border-left:4px solid var(--ink);padding:8px 12px;background:var(--paper);white-space:pre-wrap}.evidence-note{padding:9px;background:var(--yellow);border:1px solid var(--ink)}@media(max-width:480px){.fact-list>div{grid-template-columns:1fr;gap:4px}}
+
+/* Collapsible workspace navigation; hidden controls cannot receive focus. */
+.sidebar[hidden]{display:none!important}.layout.sidebar-collapsed{grid-template-columns:minmax(0,1fr)}#sidebar-toggle{white-space:nowrap;min-height:38px}.header-right{flex-wrap:wrap}
+
+/* Compact hamburger sits at the leading edge of the page header. */
+.topbar-leading{display:flex;align-items:center;gap:16px;min-width:0}.sidebar-toggle{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:10px;border:var(--border);background:var(--paper);box-shadow:3px 3px 0 var(--ink)}.hamburger{display:flex;flex-direction:column;gap:5px;width:21px}.hamburger>span{display:block;width:100%;height:2px;background:var(--ink)}@media(max-width:720px){.topbar-leading{gap:12px}.topbar-leading h1{font-size:26px}.topbar-leading #crumb{font-size:11px}}
+
+/* Equal SVG bars avoid uneven subpixel rendering at different browser zooms. */
+.sidebar-toggle{width:36px;height:36px;flex-basis:36px;padding:8px;box-shadow:2px 2px 0 var(--ink)}#sidebar-toggle{min-height:36px}.hamburger{display:block;width:18px;height:18px;flex:none}

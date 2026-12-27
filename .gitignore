@@ -29,3 +29,7 @@ output/review-script-check.js
 
 # Temporary rendering and inspection files
 tmp/
+
+# Local handwritten-report preparation files
+docs/HANDWRITTEN_REPORT_14_PAGE_GUIDE.md
+output/handwritten-report-14-page-guide.html

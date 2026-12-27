@@ -49,4 +49,22 @@ function bind(){document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()
  document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{if(!confirm('Approve this exact local sandbox payload and source version?'))return;try{data=await api('approve',{action_id:b.dataset.approve});render()}catch(e){error(e)}});document.querySelectorAll('[data-execute]').forEach(b=>b.onclick=async()=>{try{let r=await api('execute',{approval_id:b.dataset.execute});data=r.dashboard;render();openModal(`<h2>Sandbox result</h2><pre>${json(r.result)}</pre>`)}catch(e){error(e)}});
  if($('#refresh-results'))$('#refresh-results').onclick=refreshRuns;if($('#replay'))$('#replay').onclick=async()=>{try{await api('story',{workflow:$('#workflow-mode').value});$('#job-status').innerHTML='<div class="progress-strip">Replay running… This may take several minutes.</div>';$('#replay').disabled=true;let timer=setInterval(async()=>{try{let j=(await api('story-status')).jobs;data.story_jobs=j;if(page==='evaluation')$('#job-status').innerHTML=j.map(x=>`<div class="progress-strip">${esc(x.workflow)} · ${esc(x.status)} ${x.cursor!==undefined?'· '+x.cursor+'/16':''} ${esc(x.stopped||x.error||'')}</div>`).join('');if(!j.some(x=>x.status==='running')){clearInterval(timer);refreshRuns()}}catch(e){clearInterval(timer);error(e)}},3000)}catch(e){error(e)}};
 }
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>goto(b.dataset.page));$('#actor').onchange=async()=>{try{data=await api('actor',{id:$('#actor').value});renderShell();render()}catch(e){error(e)}};$('#reset').onclick=async()=>{if(confirm('Reset only the interactive demo workspace? Saved experiment results are preserved.'))try{data=await api('reset',{});renderShell();render()}catch(e){error(e)}};$('#refresh').onclick=load;$('#modal .close').onclick=()=>$('#modal').hidden=true;$('#modal').onclick=e=>{if(e.target===$('#modal'))$('#modal').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});load();
+function setSidebarCollapsed(collapsed,persist=true){
+ const sidebar=$('#workspace-sidebar'),toggle=$('#sidebar-toggle');
+ if(!sidebar||!toggle)return;
+ if(collapsed&&sidebar.contains(document.activeElement))toggle.focus();
+ sidebar.hidden=collapsed;sidebar.inert=collapsed;
+ $('.layout').classList.toggle('sidebar-collapsed',collapsed);
+ toggle.setAttribute('aria-expanded',String(!collapsed));
+ const label=collapsed?'Show sidebar':'Hide sidebar';
+ toggle.setAttribute('aria-label',label);toggle.title=label;
+ if(persist){try{localStorage.setItem('vaidh-sidebar-collapsed',String(collapsed))}catch(e){/* Navigation still works without browser storage. */}}
+}
+function initSidebar(){
+ let preference=null;try{preference=localStorage.getItem('vaidh-sidebar-collapsed')}catch(e){}
+ const collapsed=preference===null?window.matchMedia('(max-width:720px)').matches:preference==='true';
+ setSidebarCollapsed(collapsed,false);
+ $('#sidebar-toggle').onclick=()=>setSidebarCollapsed(!$('#workspace-sidebar').hidden);
+}
+
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>goto(b.dataset.page));$('#actor').onchange=async()=>{try{data=await api('actor',{id:$('#actor').value});renderShell();render()}catch(e){error(e)}};$('#reset').onclick=async()=>{if(confirm('Reset only the interactive demo workspace? Saved experiment results are preserved.'))try{data=await api('reset',{});renderShell();render()}catch(e){error(e)}};$('#refresh').onclick=load;$('#modal .close').onclick=()=>$('#modal').hidden=true;$('#modal').onclick=e=>{if(e.target===$('#modal'))$('#modal').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});initSidebar();load();
