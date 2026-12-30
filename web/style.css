@@ -11,3 +11,7 @@
 
 /* Equal SVG bars avoid uneven subpixel rendering at different browser zooms. */
 .sidebar-toggle{width:36px;height:36px;flex-basis:36px;padding:8px;box-shadow:2px 2px 0 var(--ink)}#sidebar-toggle{min-height:36px}.hamburger{display:block;width:18px;height:18px;flex:none}
+
+.work-intro{margin-bottom:22px}.work-intro h2{margin:0 0 8px}.work-facts{margin:14px 0}.work-facts>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid #d8d5c8}.work-facts dt{font-weight:800}.work-facts dd{margin:0;overflow-wrap:anywhere}.saved-work h3{margin:0;line-height:1.4}.work-confirmation{padding:10px;background:var(--green);border:1px solid var(--ink)}.work-details{margin-top:12px;font-size:12px}.work-details summary,.work-history>summary{cursor:pointer;font-weight:800}.work-history{margin-top:24px}.work-history>summary{font-size:15px}.work-details p{overflow-wrap:anywhere}.work-history .result-card{margin-top:12px}@media(max-width:480px){.work-facts>div{grid-template-columns:80px minmax(0,1fr);gap:8px}.saved-work .row.between{align-items:flex-start;gap:10px}}
+
+.work-clear{margin:18px 0;background:var(--green)}@media(max-width:480px){.work-facts>div{grid-template-columns:92px minmax(0,1fr)}}

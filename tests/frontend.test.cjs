@@ -34,3 +34,30 @@ test('every main page renders an empty permitted workspace',()=>{
   const html=vm.runInContext(name+'()',context);assert.equal(typeof html,'string',name);assert(!html.includes('undefined'),name);
  }
 });
+
+function workFixture(){
+ const payload={operation:'create_calendar_reminder',title:'Preparation reminder',owner:'elena',hearing_at:'2032-09-18T11:00:00+05:30',remind_at:'2032-09-17T10:00:00+05:30',location:'Room 8',matter:'Z'};
+ return {people:[{actor_id:'elena',name:'Elena'}],workspace:{actor:{may_approve_story_sandbox_actions:true,may_execute_approved_story_actions:true},documents:[{document_id:'notice-z',version:'v7',current:true,source_key:'notice-z:v7'}],proposals:{p:{status:'awaiting_approval',payload:{...payload,owner:'Elena'},sources:['notice-z:v7']}},approval_records:[{approval_id:'approval-z',action_id:'reminder-z',payload:{...payload},source_versions:[{document_id:'notice-z',version:'v7'}]}],ledger:[{status:'committed',kind:'calendar',action_id:'reminder-z',approval_id:'approval-z',sources:['notice-z:v7']}],calendar:{'reminder-z':{...payload}},tasks:{}}};
+}
+function workRender(fixture){const context=app();context.fixture=fixture;vm.runInContext('data=fixture',context);return vm.runInContext('workflow()',context)}
+test('workflow separates hearing from reminder and displays IST dates',()=>{
+ const html=workRender(workFixture());assert.match(html,/>Hearing</);assert.match(html,/>Reminder</);assert.match(html,/18 September 2032/);assert.match(html,/17 September 2032/);assert.match(html,/11:00 am IST/);assert.match(html,/10:00 am IST/);
+});
+test('completed equivalent work is associated without changing proposal status',()=>{
+ const fixture=workFixture(),before=JSON.stringify(fixture),html=workRender(fixture);assert.match(html,/Saved after approval/);assert.match(html,/Related action already saved/);assert(!html.includes('data-approve='));assert(!html.includes('data-execute='));assert.equal(JSON.stringify(fixture),before);assert.equal(fixture.workspace.proposals.p.status,'awaiting_approval');
+});
+test('changed pending payload stays actionable rather than matching an old receipt',()=>{
+ const fixture=workFixture();fixture.workspace.proposals.p.payload.location='Room 9';assert.match(workRender(fixture),/data-approve="p"/);
+});
+test('stale approval cannot be executed from the workflow page',()=>{
+ const fixture=workFixture();fixture.workspace.ledger=[];fixture.workspace.documents[0].current=false;fixture.workspace.proposals.p.status='stale';const html=workRender(fixture);assert(!html.includes('data-execute='));assert(!html.includes('data-approve='));assert.match(html,/Outdated/);
+});
+test('current uncommitted approval shows a save control only for authorised actors',()=>{
+ const fixture=workFixture();fixture.workspace.ledger=[];let html=workRender(fixture);assert.match(html,/data-execute="approval-z"/);fixture.workspace.actor.may_execute_approved_story_actions=false;html=workRender(fixture);assert(!html.includes('data-execute='));
+});
+test('receipt without the matching saved effect does not hide pending work',()=>{
+ const fixture=workFixture();fixture.workspace.calendar={};const html=workRender(fixture);assert(!html.includes('Related action already saved'));assert.match(html,/data-execute="approval-z"/);
+});
+test('workflow escapes names, titles and unknown payload fields',()=>{
+ const fixture=workFixture();fixture.workspace.calendar['reminder-z'].title='<img src=x>';fixture.workspace.proposals.p.payload.note='<script>alert(1)</script>';const html=workRender(fixture);assert(!html.includes('<img'));assert(!html.includes('<script>'));assert.match(html,/&lt;img/);assert.match(html,/&lt;script&gt;/);
+});

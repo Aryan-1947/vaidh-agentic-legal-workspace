@@ -1,0 +1,21 @@
+{
+  "passed": 12,
+  "checks": [
+    "desktop: clear work summary and no duplicate action request",
+    "desktop: actual hearing and reminder separately labelled in readable IST dates",
+    "desktop: raw fields hidden and completed/stale action buttons absent",
+    "desktop: original proposal status preserved in inspectable history",
+    "desktop: approval and receipt remain inspectable",
+    "desktop: workspace state unchanged",
+    "mobile: clear work summary and no duplicate action request",
+    "mobile: actual hearing and reminder separately labelled in readable IST dates",
+    "mobile: raw fields hidden and completed/stale action buttons absent",
+    "mobile: original proposal status preserved in inspectable history",
+    "mobile: approval and receipt remain inspectable",
+    "mobile: workspace state unchanged"
+  ],
+  "browser_errors": [],
+  "post_requests": 0,
+  "model_calls": 0,
+  "original_state_changed": false
+}

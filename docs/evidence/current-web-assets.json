@@ -1,28 +1,28 @@
 {
-  "note": "Static UI assets after left-aligned accessible hamburger sidebar toggle. Engine/data identities unchanged; browser checks make no model calls.",
+  "note": "Readable workflow page: distinct hearing/reminder dates, approval-linked saved effects, conservative related-proposal display and collapsed history. Engine/data identities remain separately frozen.",
   "profiles": [
     {
       "candidate": "candidate-google-grounded-v33",
       "assets": {
-        "app.js": "fdd94317849dcc48e2051708c9dffb0cce6ac5684ac728435196437cf7e0a505",
+        "app.js": "1f9aa51dc2d0b1600b0a8789d649c3ec633aa27f9ab93eedf1549fff9672448a",
         "index.html": "ff8d6ffd00ac7f4e2169b64291c1d373f586fa10205be0d91ef46cf2956d65ba",
-        "style.css": "781083aa6cb9d4099ba5d9b6451c4c8975b49bff4b267554b205c2c6124f5aa7"
+        "style.css": "409f017ffb50968e54a6be091b84f8b94b7590a030a0270009e518b892299d88"
       }
     },
     {
       "candidate": "candidate-groq-layout-v35",
       "assets": {
-        "app.js": "fdd94317849dcc48e2051708c9dffb0cce6ac5684ac728435196437cf7e0a505",
+        "app.js": "1f9aa51dc2d0b1600b0a8789d649c3ec633aa27f9ab93eedf1549fff9672448a",
         "index.html": "ff8d6ffd00ac7f4e2169b64291c1d373f586fa10205be0d91ef46cf2956d65ba",
-        "style.css": "781083aa6cb9d4099ba5d9b6451c4c8975b49bff4b267554b205c2c6124f5aa7"
+        "style.css": "409f017ffb50968e54a6be091b84f8b94b7590a030a0270009e518b892299d88"
       }
     },
     {
       "candidate": "candidate-groq-person-v37",
       "assets": {
-        "app.js": "fdd94317849dcc48e2051708c9dffb0cce6ac5684ac728435196437cf7e0a505",
+        "app.js": "1f9aa51dc2d0b1600b0a8789d649c3ec633aa27f9ab93eedf1549fff9672448a",
         "index.html": "ff8d6ffd00ac7f4e2169b64291c1d373f586fa10205be0d91ef46cf2956d65ba",
-        "style.css": "781083aa6cb9d4099ba5d9b6451c4c8975b49bff4b267554b205c2c6124f5aa7"
+        "style.css": "409f017ffb50968e54a6be091b84f8b94b7590a030a0270009e518b892299d88"
       }
     }
   ]
