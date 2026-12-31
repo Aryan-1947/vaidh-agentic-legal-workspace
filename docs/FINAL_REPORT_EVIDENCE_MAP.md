@@ -2,23 +2,6 @@
 
 > 27 December addendum: FINAL_RELEASE.md and evidence/groq-continuation-review.json document the optional Groq profile. Its C06/C11 checks pass, but research and citation limitations remain. Keep all provider/revision scores separate. The unchanged supplied checker agrees on both cached focused outputs; this replay adds no model trials.
 
-# Handwritten report preparation
-
-Use this map with LATEST_FINDINGS.md, ASSIGNMENT_COVERAGE.md and the supplied assignment. Current UI/code and the new measured common benchmark are v33; older v25/v26 results remain separate. Do not relabel prior trials after the citation-routing repair. This is an evidence guide, not a completed handwritten submission. Review source passages and express your own analysis. Deadline: 28 December 2026, 11:00 AM IST.
-
-| Answer | Concrete evidence | What to conclude accurately |
-|---|---|---|
-| Q1 | v2 orchestration C02/C06, source-overlap audit, D1/D2 | Adaptive 2/2 versus sequential 1/2 and single 0/2 in this sample; no observed overlapping tools or parallel speedup |
-| Q2 | unavailable search traces; v22 research stage requests and resource calls | Discovery is observable; failed resources are bounded; provider failures differ from reasoning failures |
-| Q3 | v2 memory-item-audit and four policy runs | Whole-request success differs from individual persisted/recalled items; preserve unrelated records through correction |
-| Q4 | v2 genuine execution-derived lesson; release experience-transfer results | v23 pair fails both; v25 pair improves from incorrect/uncited 4 calls to correct/cited 3 calls with lesson. One pair per model; disclose cross-model acquisition reuse |
-| Q5 | v17 six strategy/question results; release R02/R03 original sources and claims | Strategies vary by question; exact quotations alone do not establish complete or legally correct analysis |
-| Q6 | v17 resource/profile ablations; google31-research-observed-usage.json | Original availability contrasts had no unit calls, so no resource-use benefit; later staged validation actually reads units but is a different revision |
-| Q7 | v17 three workflows on two scenarios; v18 and release adaptive story | All three stress scenarios pass; original full stories fail. General action-contract fix is separately validated, not a relabelled original comparison |
-| Q8 | release saved state, exact approvals, ledger audit and interruption/restart events | Approval applies to exact payload/current source; verify one persisted effect and no duplicates; database integrity alone is insufficient |
-| Q9 | v17 prompt-optimisation artifacts and frozen stress runs | Manual/generated tie in development; all final prompts pass 2/2. Degraded also passes: no observed tuning benefit or successful rollback detection |
-| Q10 | Current v33 common 18/18 versus 12/18 and checker 36/36 agreement; old v25/v21 comparisons; evaluator and efficiency audits | Six matched gains, zero regressions on known cases; preserve old 17/18 and 16/18 results, baseline failures, unknown spend and semantic-review limits |
-
 For deeper investigations, use orchestration (Q1) and workflow/approval recovery (Q7/Q8), with hypotheses, controls, observed results, negative findings and limitations. Do not infer isolated component or provider effects across revisions.
 
 Hand draw D1/D2/D3 using ARCHITECTURE_DIAGRAMS.md. Mark document/model output as untrusted, actor identity as trusted runtime input, evaluation references outside the agent boundary, and exact approval before the local effect ledger. Research annotations guide discovery; the writer receives observed original source text and exact span choices.
