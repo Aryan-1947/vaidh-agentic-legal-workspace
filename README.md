@@ -97,7 +97,13 @@ The assignment asks for code/results, a personal 3-5 minute face/voice/applicati
 
 ## Scope and AI assistance
 
-This project was developed with substantial AI assistance for implementation, debugging, experiments, documentation and review suggestions. Candidate understanding, verification and contribution must be described honestly in the submission. AI-suggested user review is not an independent legal opinion.
+AI assistance played a significant role in developing this project, extending beyond minor editing or autocomplete. It was used to support implementation, debugging, experiment work, documentation and review suggestions. The submitted work should therefore be understood as substantially AI-assisted.
+
+- **Development:** AI supported code implementation and debugging across the project.
+- **Experiments and review:** AI assisted with experiment work and review suggestions. Recorded results must be assessed against the linked execution evidence and stated limitations; AI-assisted review is not independent expert validation.
+- **Documentation:** AI helped prepare and refine project documentation and typed report reference material.
+
+This disclosure concerns assistance used to build and document the project, in addition to the model calls used by the legal-assistant application itself. AI output can contain errors, and AI-suggested user review is not an independent legal opinion. The candidate remains responsible for understanding the submitted work, checking its claims and explaining personal contributions. The final report and video should distinguish personal contributions, reused material and AI-assisted work explicitly.
 
 All actions affect a local simulation. Demo actors are trusted identities rather than production authentication. Saved validation replays are visibly labelled and separate from fresh live inference. API access and quotas affect availability; actual API expenditure is unknown. This prototype is not production legal advice.
 
